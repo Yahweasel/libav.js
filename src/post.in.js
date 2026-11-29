@@ -62,6 +62,7 @@ function libavjsInitialize() {
         var ptr = malloc(list.length * 4);
         if (ptr === 0)
             throw new Error("Failed to malloc");
+        updateMemoryViews();
         var arr = new Uint32Array(Module.HEAPU8.buffer, ptr, list.length);
         for (var i = 0; i < list.length; i++)
             arr[i] = list[i];
@@ -77,6 +78,7 @@ function libavjsInitialize() {
         var ptr = malloc(list.length * 8);
         if (ptr === 0)
             throw new Error("Failed to malloc");
+        updateMemoryViews();
         var arr = new Int32Array(Module.HEAPU8.buffer, ptr, list.length*2);
         for (var i = 0; i < list.length; i++) {
             arr[i*2] = list[i];
@@ -95,6 +97,7 @@ function libavjsInitialize() {
         var ptr = malloc((arr.length + 1) * 4);
         if (ptr === 0)
             throw new Error("Failed to malloc");
+        updateMemoryViews();
         var inArr = new Uint32Array(Module.HEAPU8.buffer, ptr, arr.length + 1);
         var i;
         for (i = 0; i < arr.length; i++)
@@ -110,6 +113,7 @@ function libavjsInitialize() {
     /// @types ff_free_string_array@sync(ptr: number): @promise@void@
     ff_free_string_array = Module.ff_free_string_array = function(ptr) {
         var iPtr = ptr / 4;
+        updateMemoryViews();
         for (;; iPtr++) {
             var elPtr = Module.HEAPU32[iPtr];
             if (!elPtr)

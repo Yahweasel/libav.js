@@ -174,6 +174,7 @@ var ff_copyout_frame_video_width = Module.ff_copyout_frame_video = function(fram
     }
 
     // Copy out that segment of data
+    updateMemoryViews();
     outFrame.data = Module.HEAPU8.slice(dataLo, dataHi);
     transfer.push(outFrame.data.buffer);
 
@@ -240,6 +241,7 @@ function ff_copyout_frame_data_packed(data, layout, frame) {
         bpp *= AVPixFmtDescriptor_nb_components(desc);
 
     // Copy it out
+    updateMemoryViews();
     var dIdx = 0;
     for (var i = 0; i < 8 /* AV_NUM_DATA_POINTERS */; i++) {
         var linesize = AVFrame_linesize_a(frame, i);

@@ -113,6 +113,7 @@ async function main() {
                 "function(p) { " +
                 "var p2 = malloc(4); " +
                 "if (p2 === 0) throw new Error(\"Could not malloc\"); " +
+                "updateMemoryViews(); " +
                 "(new Uint32Array(Module.HEAPU8.buffer, p2, 1))[0] = p; " +
                 `CAccessors.${freer}(p2); ` +
                 "free(p2); " +
@@ -127,6 +128,7 @@ async function main() {
                 `Module.copyin_${type} = ` +
                 `CAccessors.copyin_${type} = ` +
                 "function(ptr, arr) { " +
+                "updateMemoryViews(); " +
                 `var buf = new ${typedArr}(Module.HEAPU8.buffer, ptr); ` +
                 "buf.set(arr); " +
                 "};\n" +
@@ -134,6 +136,7 @@ async function main() {
                 `Module.copyout_${type} = ` +
                 `CAccessors.copyout_${type} = ` +
                 "function(ptr, len) { " +
+                "updateMemoryViews(); " +
                 `var ret = (new ${typedArr}(Module.HEAPU8.buffer, ptr, len)).slice(0); ` +
                 "ret.libavjsTransfer = [ret.buffer]; " +
                 "return ret; " +

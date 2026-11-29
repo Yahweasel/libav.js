@@ -27,6 +27,7 @@ var ff_set_packet = Module.ff_set_packet = function(pkt, data) {
             av_shrink_packet(pkt, data.length);
     }
     var ptr = AVPacket_data(pkt);
+    updateMemoryViews();
     Module.HEAPU8.set(data, ptr);
 };
 
